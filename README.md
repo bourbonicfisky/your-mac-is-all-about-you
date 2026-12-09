@@ -1,6 +1,6 @@
 # Your Mac is all about you
 
-See, in plain language, what your Mac has worked out about you.
+See what your Mac has worked out about you.
 
 macOS quietly builds a "personal knowledge graph": a record of the people you
 know, how it thinks they are related to you, your calendar, your apps, and when
