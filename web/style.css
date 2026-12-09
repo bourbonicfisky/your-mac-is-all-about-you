@@ -215,7 +215,9 @@ svg { display: block; }
 .link:hover { text-decoration: underline; }
 .conn { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 3px 0; }
 .conn + .conn, .conn + .showmore { border-top: 1px solid var(--separator); }
-.conn .sub { margin-left: auto; padding-left: 8px; white-space: nowrap; }
+/* A long name gives way first, but never below a third of the row; after that the note wraps. */
+.conn .link { flex: 0 3 auto; min-width: 33%; }
+.conn .sub { flex: 0 1 auto; margin-left: auto; padding-left: 8px; text-align: right; }
 .showmore { display: block; width: 100%; padding: 6px 0; color: var(--accent); font-size: 12px; text-align: left; }
 .group > .showmore { padding: 6px 10px; }
 .retracted .v { text-decoration: line-through; text-decoration-color: var(--text-3); }

@@ -16,3 +16,6 @@ exports/
 # Signing credentials
 .env
 .env.*
+
+# Made-up data for screenshots (scripts/demo-data.py)
+demo-data/

@@ -2,6 +2,10 @@
 
 See what your Mac has worked out about you.
 
+![The Overview screen: a fact sheet that begins “Your Mac thinks you are Jane Doe, an adult of about 34”, followed by counts of people, groups and events](docs/screenshot.png)
+
+*The Overview, shown with made-up data.*
+
 macOS quietly builds a "personal knowledge graph": a record of the people you
 know, how it thinks they are related to you, your calendar, your apps, and when
 and how you talk to whom. Two system services, `knowledgeconstructiond` and
@@ -201,6 +205,14 @@ Where the data comes from:
 form one structured fact, such as an address. An object of the form `md:<id>`
 points at another subject; those are the links. Values in `features.db` are
 archived CoreML feature values, decoded with the `plist` crate.
+
+To try the app or take screenshots without showing your own data, generate a
+made-up graph (Jane Doe and friends) and point the app at it:
+
+```sh
+scripts/demo-data.py
+PERSONAL_GRAPH_ROOT="$PWD/demo-data" cargo tauri dev
+```
 
 Tests use a small made-up database, never your own data:
 
