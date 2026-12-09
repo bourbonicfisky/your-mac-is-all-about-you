@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Mac is all about you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="titlebar-gap" data-tauri-drag-region></div>
+
+  <nav class="nav" id="nav" aria-label="Sections">
+    <button data-view="overview" aria-current="page" title="Overview (⌘1)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h4.5v4.5H2.5zM9 3h4.5v4.5H9zM2.5 9.5h4.5V13H2.5zM9 9.5h4.5V13H9z"/></svg>Overview
+    </button>
+    <button data-view="people" title="People (⌘2)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.4" r="2.3"/><path d="M1.8 13c.3-2.4 2-3.7 4.2-3.7s3.9 1.3 4.2 3.7M10.6 3.3a2.3 2.3 0 0 1 0 4.2M12 9.7c1.3.5 2 1.6 2.2 3.3"/></svg>People
+    </button>
+    <button data-view="graph" title="Graph (⌘3)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="6.5" cy="12" r="1.7"/><path d="M5.7 4.4 10.3 5.6M4.5 5.6l1.5 4.8M10.9 7.3 7.7 10.8"/></svg>Graph
+    </button>
+    <button data-view="tables" title="Raw tables (⌘4)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M2.5 6.4h11M2.5 9.7h11M6.4 6.4V13"/></svg>Raw tables
+    </button>
+  </nav>
+
+  <div id="side-graph" class="side-body" hidden>
+    <section>
+      <h2>Show</h2>
+      <ul id="legend" class="legend"></ul>
+      <label class="check" id="hide-isolated-row"><input id="hide-isolated" type="checkbox" checked> Hide items with nothing connected</label>
+    </section>
+    <section class="grow">
+      <h2 id="list-title">Everything</h2>
+      <ul id="list" class="list"></ul>
+    </section>
+  </div>
+
+  <div id="side-tables" class="side-body" hidden>
+    <section class="grow">
+      <h2 id="db-title">Databases</h2>
+      <div id="db-list" class="db-list"></div>
+    </section>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="toolbar" data-tauri-drag-region>
+    <div class="titles" data-tauri-drag-region>
+      <h1 data-tauri-drag-region>Your Mac is all about you</h1>
+      <p id="stats" data-tauri-drag-region></p>
+    </div>
+    <div class="spacer" data-tauri-drag-region></div>
+    <button id="private" class="tool" aria-pressed="false" title="Hide names and personal details, for screenshots or showing someone (⇧⌘H)" aria-label="Hide personal details">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8s2.3-4.2 6.4-4.2S14.4 8 14.4 8s-2.3 4.2-6.4 4.2S1.6 8 1.6 8Z"/><circle cx="8" cy="8" r="1.9"/><path class="slash" d="M2.8 13.2 13.2 2.8"/></svg>
+    </button>
+    <button id="reload" class="tool" title="Read the databases again (⌘R)" aria-label="Reload">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.7-3.85"/><path d="M13.4 1.9v3h-3"/></svg>
+    </button>
+    <input id="search" class="search" type="search" placeholder="Search" title="Search names, emails and any value (⌘F)" autocomplete="off" spellcheck="false">
+  </header>
+
+  <div class="body">
+  <div class="views">
+  <main id="view-overview" class="content overview-view">
+    <div id="overview" class="overview"></div>
+  </main>
+
+  <main id="view-people" class="content people-view" hidden>
+    <div class="people-head">
+      <div class="people-top">
+        <h2>People</h2>
+        <div class="segmented" id="people-sets" role="tablist" aria-label="Columns"></div>
+      </div>
+      <p id="people-note" class="sub"></p>
+    </div>
+    <div class="table-scroll" id="people-scroll"></div>
+  </main>
+
+  <main id="view-graph" class="content graph-view" hidden>
+    <section class="stage" id="stage">
+      <canvas id="canvas" aria-label="Diagram of the knowledge graph. The list in the sidebar holds the same items as text."></canvas>
+      <div class="segmented stage-mode" id="graph-mode" role="tablist" aria-label="How much to show">
+        <button role="tab" data-mode="near" aria-selected="true" title="Start from you and add connections as you click">Around you</button>
+        <button role="tab" data-mode="all" aria-selected="false" title="Show the whole graph at once">Everything</button>
+      </div>
+      <div class="stage-tools" role="group" aria-label="Zoom">
+        <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+        <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+        <button id="fit" title="Fit everything shown in view" aria-label="Zoom to fit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+      </div>
+      <p id="stage-note" class="stage-note"></p>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </section>
+  </main>
+
+  <main id="view-tables" class="content tables-view" hidden>
+    <section class="table-pane" id="table-pane">
+      <p class="empty">Choose a table in the sidebar to browse its rows.</p>
+    </section>
+  </main>
+  </div>
+  <aside class="inspector" id="detail" hidden></aside>
+  </div>
+
+  <div id="overlay" class="overlay"><p>Reading the knowledge graph…</p></div>
+</div>
+
+<div id="pop" class="pop" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

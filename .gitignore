@@ -1,0 +1,18 @@
+# Build output
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# macOS
+.DS_Store
+
+# Never commit copies or exports of the knowledge graph itself
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+exports/
+
+# Signing credentials
+.env
+.env.*

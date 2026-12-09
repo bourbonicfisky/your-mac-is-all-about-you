@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- macOS 26 and later take the icon named here from Resources/Assets.car.
+	     Earlier versions ignore it and use icon.icns. See scripts/icons.sh. -->
+	<key>CFBundleIconName</key>
+	<string>Icon</string>
+</dict>
+</plist>

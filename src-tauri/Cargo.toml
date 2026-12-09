@@ -1,0 +1,25 @@
+[package]
+name = "personal-graph"
+version = "0.1.0"
+description = "Read-only viewer for the macOS personal knowledge graph"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Links the SQLite that ships with macOS.
+rusqlite = "0.32"
+# Decodes the archived CoreML feature values stored in features.db.
+plist = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

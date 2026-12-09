@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(1.16) translate(-512 -512)"><g id="art">
+    <g id="lines" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="11" stroke-linecap="round">
+      <line x1="512" y1="520" x2="300" y2="330" />
+      <line x1="512" y1="520" x2="742" y2="318" />
+      <line x1="512" y1="520" x2="770" y2="668" />
+      <line x1="512" y1="520" x2="286" y2="716" />
+      <line x1="512" y1="520" x2="540" y2="812" />
+      <line x1="300" y1="330" x2="520" y2="236" />
+      <line x1="742" y1="318" x2="520" y2="236" />
+      <line x1="286" y1="716" x2="540" y2="812" />
+      <line x1="770" y1="668" x2="540" y2="812" />
+    </g>
+    
+    <g id="dots" stroke="#141720" stroke-width="10" paint-order="stroke">
+      <circle cx="300" cy="330" r="59" fill="#E76624" />
+      <circle cx="742" cy="318" r="65" fill="#00A888" />
+      <circle cx="770" cy="668" r="55" fill="#E24D8B" />
+      <circle cx="286" cy="716" r="67" fill="#D28E05" />
+      <circle cx="520" cy="236" r="39" fill="#9887EF" />
+      <circle cx="540" cy="812" r="41" fill="#0AAC23" />
+      <circle id="you" cx="512" cy="520" r="109" fill="#338CED" />
+    </g>
+    
+    <g id="question-mark">
+      <path d="M479 488 A33 33 0 1 1 531 515 C519 523 512 531 512 546" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="512" cy="584" r="13" fill="#FFFFFF" />
+    </g>
+  </g>
+</g></svg>
